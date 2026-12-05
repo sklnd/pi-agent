@@ -1,4 +1,8 @@
 {
-  "packages": ["npm:@dietrichgebert/ponytail", "npm:@plannotator/pi-extension"],
+  "packages": [
+    "npm:@dietrichgebert/ponytail",
+    "npm:@plannotator/pi-extension",
+    "npm:pi-web-search"
+  ],
   "defaultTools": ["+codemode"]
 }
