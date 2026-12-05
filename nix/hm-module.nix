@@ -4,7 +4,7 @@
 #   programs.pi-agent.enable = true;
 #
 # This installs pi and srt, sets PI_CODING_AGENT_DIR and PI_SANDBOX_SRT_BIN,
-# symlinks the sandbox and agent-notify extensions and APPEND_SYSTEM.md under
+# symlinks the sandbox extension and APPEND_SYSTEM.md under
 # configDir, and merges pi/settings.json into settings.json on activation.
 {
   self,
@@ -22,7 +22,7 @@
 in {
   options.programs.pi-agent = {
     enable =
-      lib.mkEnableOption "pi-agent (the pi coding agent with the sandbox and agent-notify extensions)"
+      lib.mkEnableOption "pi-agent (the pi coding agent with the sandbox extension)"
       // {default = false;};
 
     package = lib.mkOption {
@@ -59,8 +59,7 @@ in {
       description = ''
         Extra pi extensions to symlink into configDir/extensions. The attribute
         name is the directory name and the value is the store path holding the
-        extension's .ts files. The sandbox and agent-notify extensions come
-        from this flake, so this is only for other extensions.
+        extension's .ts files. The sandbox extension comes from this flake.
       '';
       example = {
         rtk = "${llmPkgs.rtk or pkgs.emptyDirectory}/lib/pi/extensions/rtk";
@@ -128,7 +127,6 @@ in {
         {
           "${cfg.configDir}/APPEND_SYSTEM.md".source = "${piConfig}/APPEND_SYSTEM.md";
           "${cfg.configDir}/extensions/sandbox".source = "${piConfig}/extensions/sandbox";
-          "${cfg.configDir}/extensions/agent-notify".source = "${piConfig}/extensions/agent-notify";
         }
         // lib.mapAttrs' (name: path: {
           name = "${cfg.configDir}/extensions/${name}";

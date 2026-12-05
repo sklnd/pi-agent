@@ -18,7 +18,7 @@
     #
     #   packages.pi-config      — $PI_CODING_AGENT_DIR tree: settings.json +
     #                              APPEND_SYSTEM.md +
-    #                              extensions/{sandbox,agent-notify}/*.ts
+    #                              extensions/{sandbox,shared}/*.ts
     #                              (jiti-loaded, no build)
     #   packages.pi / srt — passthroughs from llm-agents.nix for convenience
     #   homeManagerModules.default — home-manager module that installs pi + srt,
@@ -30,9 +30,8 @@
       llmPkgs = (llm-agents.packages or {}).${system} or {};
 
       pi-config = pkgs.runCommandLocal "pi-config" {} ''
-        mkdir -p $out/extensions/sandbox $out/extensions/agent-notify $out/extensions/shared
+        mkdir -p $out/extensions/sandbox $out/extensions/shared
         cp ${./src/sandbox}/*.ts $out/extensions/sandbox/
-        cp ${./src/agent-notify}/*.ts $out/extensions/agent-notify/
         cp ${./src/shared}/*.ts $out/extensions/shared/
         cp ${./pi/settings.json} $out/settings.json
         cp ${./pi/APPEND_SYSTEM.md} $out/APPEND_SYSTEM.md
