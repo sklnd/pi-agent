@@ -15,7 +15,7 @@
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "1.10.0",
     "@types/node": "^26.6.12",
-    "oxfmt": "^0.80.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.95.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
