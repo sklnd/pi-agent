@@ -19,6 +19,12 @@ test("read: cwd and /tmp allowed, home denied", () => {
   expect(isReadAllowed(fs, `${HOME}/Documents/x`, cwd)).toBe(false);
 });
 
+test("shared agent skills are readable but not writable by default", () => {
+  const skill = "~/.agents/skills/example/SKILL.md";
+  expect(isReadAllowed(fs, skill, cwd)).toBe(true);
+  expect(isWriteAllowed(fs, skill, cwd)).toBe(false);
+});
+
 test("write: deny by default, cwd + /tmp allowed, secrets denied", () => {
   expect(isWriteAllowed(fs, `${cwd}/out.txt`, cwd)).toBe(true);
   expect(isWriteAllowed(fs, "/tmp/x", cwd)).toBe(true);

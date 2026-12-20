@@ -77,6 +77,7 @@ export const DEFAULT_CONFIG: SandboxConfig = {
     denyRead: ["~"],
     allowRead: [
       ".",
+      "~/.agents",
       "~/.cache",
       "~/.cargo",
       "~/.config",
