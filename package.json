@@ -13,7 +13,7 @@
     "format:check": "oxfmt --check ."
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.11.0",
     "@types/node": "^26.6.12",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
